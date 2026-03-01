@@ -1,0 +1,1186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Restaurant Management System</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            color: white;
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 2.5em;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        /* Login Page Styles */
+        .login-container {
+            max-width: 400px;
+            margin: 100px auto;
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            text-align: center;
+        }
+
+        .login-container h2 {
+            color: #333;
+            margin-bottom: 30px;
+            font-size: 2em;
+        }
+
+        .login-container input {
+            width: 100%;
+            padding: 15px;
+            margin-bottom: 20px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 1.1em;
+            transition: all 0.3s ease;
+        }
+
+        .login-container input:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .login-container button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            border-radius: 10px;
+            font-size: 1.1em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100%;
+        }
+
+        .login-container button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
+        }
+
+        .error-message {
+            color: #ff4757;
+            margin-top: 15px;
+            font-weight: bold;
+        }
+
+        /* Navigation Tabs */
+        .tabs {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 30px;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            padding: 15px 40px;
+            font-size: 1.1em;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .tab-btn.active {
+            background: #4CAF50;
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+
+        .tab-btn:not(.active) {
+            background: rgba(255,255,255,0.2);
+            color: white;
+            backdrop-filter: blur(10px);
+        }
+
+        .tab-btn:not(.active):hover {
+            background: rgba(255,255,255,0.3);
+            transform: translateY(-2px);
+        }
+
+        .logout-btn {
+            background: #ff4757;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 1em;
+            transition: all 0.3s ease;
+            margin-left: 10px;
+        }
+
+        .logout-btn:hover {
+            background: #ff6b81;
+            transform: translateY(-2px);
+        }
+
+        /* Dashboard Styles */
+        .dashboard {
+            background: rgba(255,255,255,0.95);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            backdrop-filter: blur(10px);
+        }
+
+        .dashboard-header {
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .dashboard-header h2 {
+            color: #333;
+            font-size: 2em;
+            margin-bottom: 10px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .stat-card h3 {
+            font-size: 1.1em;
+            margin-bottom: 10px;
+            opacity: 0.9;
+        }
+
+        .stat-card .stat-number {
+            font-size: 2.5em;
+            font-weight: bold;
+        }
+
+        /* Menu Grid */
+        .menu-section {
+            margin-bottom: 40px;
+        }
+
+        .menu-section h3 {
+            color: #333;
+            font-size: 1.5em;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #667eea;
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .menu-item {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .menu-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+            border-color: #667eea;
+        }
+
+        .menu-item.sold {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+        }
+
+        .menu-item .item-name {
+            font-size: 1.3em;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .menu-item .item-price {
+            font-size: 1.2em;
+            color: #2ecc71;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .menu-item .item-sales {
+            color: #666;
+            font-size: 0.9em;
+            margin-bottom: 15px;
+        }
+
+        .menu-item .click-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            width: 100%;
+            margin-bottom: 10px;
+        }
+
+        .menu-item .click-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .menu-item .delete-btn {
+            background: linear-gradient(135deg, #ff6b6b 0%, #ee5a24 100%);
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            width: 100%;
+            font-size: 0.9em;
+        }
+
+        .menu-item .delete-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(255, 107, 107, 0.4);
+        }
+
+        .menu-item .click-count {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: #ff4757;
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 0.9em;
+        }
+
+        /* Management Page Styles */
+        .management-container {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 30px;
+        }
+
+        .add-dish-form {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .add-dish-form h3 {
+            color: #333;
+            margin-bottom: 20px;
+            font-size: 1.3em;
+            border-bottom: 2px solid #667eea;
+            padding-bottom: 10px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #555;
+            font-weight: 600;
+        }
+
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 1em;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus, .form-group select:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .submit-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 1.1em;
+            width: 100%;
+            transition: all 0.3s ease;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
+        }
+
+        .dish-list-manage {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            max-height: 600px;
+            overflow-y: auto;
+        }
+
+        .dish-list-manage h3 {
+            color: #333;
+            margin-bottom: 20px;
+            font-size: 1.3em;
+            border-bottom: 2px solid #667eea;
+            padding-bottom: 10px;
+        }
+
+        .manage-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px;
+            border-bottom: 1px solid #eee;
+            transition: all 0.3s ease;
+        }
+
+        .manage-item:hover {
+            background: #f8f9fa;
+            transform: translateX(5px);
+        }
+
+        .manage-item-info h4 {
+            color: #333;
+            margin-bottom: 5px;
+        }
+
+        .manage-item-info p {
+            color: #2ecc71;
+            font-weight: bold;
+            font-size: 1.1em;
+        }
+
+        .manage-item-info small {
+            color: #666;
+            display: block;
+            margin-top: 5px;
+        }
+
+        .manage-item-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .edit-btn, .remove-btn {
+            padding: 8px 15px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .edit-btn {
+            background: #3498db;
+            color: white;
+        }
+
+        .remove-btn {
+            background: #e74c3c;
+            color: white;
+        }
+
+        .edit-btn:hover, .remove-btn:hover {
+            transform: scale(1.05);
+            opacity: 0.9;
+        }
+
+        /* Analytics Page */
+        .analytics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 30px;
+        }
+
+        .chart-container {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .chart-container h3 {
+            color: #333;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .bar-chart {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .bar-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .bar-label {
+            width: 120px;
+            font-weight: 600;
+            color: #555;
+            font-size: 0.9em;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .bar-wrapper {
+            flex: 1;
+            height: 30px;
+            background: #f0f0f0;
+            border-radius: 15px;
+            overflow: hidden;
+        }
+
+        .bar-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            border-radius: 15px;
+            transition: width 0.5s ease;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            padding-right: 10px;
+            color: white;
+            font-size: 0.8em;
+            font-weight: bold;
+        }
+
+        .bar-value {
+            min-width: 80px;
+            text-align: right;
+            font-weight: bold;
+            color: #667eea;
+        }
+
+        .timeline-container {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            margin-top: 30px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .timeline-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .click-entry {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 15px;
+            border-left: 4px solid #667eea;
+        }
+
+        .click-entry .dish-name {
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 5px;
+        }
+
+        .click-entry .click-time {
+            color: #666;
+            font-size: 0.9em;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .date-group {
+            margin-bottom: 20px;
+        }
+
+        .date-header {
+            background: #667eea;
+            color: white;
+            padding: 10px 15px;
+            border-radius: 10px;
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+
+        .time-badge {
+            background: #e9ecef;
+            color: #495057;
+            padding: 3px 8px;
+            border-radius: 12px;
+            font-size: 0.8em;
+        }
+
+        /* Header with logout */
+        .header-with-logout {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 968px) {
+            .management-container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .tabs {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            
+            .analytics-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .menu-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .header-with-logout {
+                flex-direction: column;
+                gap: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Login Page -->
+    <div id="loginPage" class="container">
+        <div class="login-container">
+            <h2>🔒 Restaurant Management System</h2>
+            <p style="color: #666; margin-bottom: 20px;">Enter your password to access the system</p>
+            <input type="password" id="passwordInput" placeholder="Enter Password" onkeypress="handleKeyPress(event)">
+            <button onclick="checkPassword()">Login</button>
+            <div id="loginError" class="error-message"></div>
+        </div>
+    </div>
+
+    <!-- Main Application (Hidden by Default) -->
+    <div id="appPage" style="display: none;">
+        <div class="container">
+            <div class="header-with-logout">
+                <h1>🍽️ Restaurant Management System</h1>
+                <button class="logout-btn" onclick="logout()">🚪 Logout</button>
+            </div>
+            
+            <!-- Navigation Tabs -->
+            <div class="tabs">
+                <button class="tab-btn active" onclick="switchTab('menu')">Menu & Orders</button>
+                <button class="tab-btn" onclick="switchTab('manage')">Manage Dishes</button>
+                <button class="tab-btn" onclick="switchTab('analytics')">Analytics & Timeline</button>
+            </div>
+
+            <!-- Main Dashboard -->
+            <div class="dashboard" id="mainDashboard">
+                <!-- Menu Page (Default) -->
+                <div id="menuPage">
+                    <div class="dashboard-header">
+                        <h2>📋 Today's Menu</h2>
+                        <p>Click on any dish to record a sale • Click the * button to track individual clicks</p>
+                    </div>
+
+                    <!-- Stats Cards -->
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <h3>Total Sales</h3>
+                            <div class="stat-number" id="totalSales">0</div>
+                        </div>
+                        <div class="stat-card">
+                            <h3>Revenue</h3>
+                            <div class="stat-number" id="totalRevenue">Rs. 0</div>
+                        </div>
+                        <div class="stat-card">
+                            <h3>Total Clicks</h3>
+                            <div class="stat-number" id="totalClicks">0</div>
+                        </div>
+                        <div class="stat-card">
+                            <h3>Best Seller</h3>
+                            <div class="stat-number" id="bestSeller">-</div>
+                        </div>
+                    </div>
+
+                    <!-- Menu Sections -->
+                    <div class="menu-section">
+                        <h3>🍕 Main Course</h3>
+                        <div class="menu-grid" id="mainCourseMenu"></div>
+                    </div>
+
+                    <div class="menu-section">
+                        <h3>🥗 Starters & Appetizers</h3>
+                        <div class="menu-grid" id="startersMenu"></div>
+                    </div>
+
+                    <div class="menu-section">
+                        <h3>🍰 Desserts</h3>
+                        <div class="menu-grid" id="dessertsMenu"></div>
+                    </div>
+
+                    <div class="menu-section">
+                        <h3>🥤 Beverages</h3>
+                        <div class="menu-grid" id="beveragesMenu"></div>
+                    </div>
+                </div>
+
+                <!-- Management Page (Hidden by Default) -->
+                <div id="managePage" style="display: none;">
+                    <div class="dashboard-header">
+                        <h2>⚙️ Dish Management</h2>
+                        <p>Add new dishes or delete existing ones</p>
+                    </div>
+
+                    <div class="management-container">
+                        <!-- Add Dish Form -->
+                        <div class="add-dish-form">
+                            <h3>➕ Add New Dish</h3>
+                            <div class="form-group">
+                                <label>Dish Name</label>
+                                <input type="text" id="dishName" placeholder="e.g., Chicken Karahi">
+                            </div>
+                            <div class="form-group">
+                                <label>Price (Rs.)</label>
+                                <input type="number" id="dishPrice" placeholder="850" min="0" step="1">
+                            </div>
+                            <div class="form-group">
+                                <label>Category</label>
+                                <select id="dishCategory">
+                                    <option value="main">Main Course</option>
+                                    <option value="starter">Starters & Appetizers</option>
+                                    <option value="dessert">Desserts</option>
+                                    <option value="beverage">Beverages</option>
+                                </select>
+                            </div>
+                            <button class="submit-btn" onclick="addNewDish()">Add Dish to Menu</button>
+                        </div>
+
+                        <!-- Dish List with Delete Options -->
+                        <div class="dish-list-manage">
+                            <h3>📝 Current Menu Items</h3>
+                            <div id="manageDishList"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Analytics Page (Hidden by Default) -->
+                <div id="analyticsPage" style="display: none;">
+                    <div class="dashboard-header">
+                        <h2>📊 Sales Analytics & Timeline</h2>
+                        <p>Real-time tracking of dish popularity and click history</p>
+                    </div>
+
+                    <div class="analytics-grid">
+                        <!-- Popularity Chart -->
+                        <div class="chart-container">
+                            <h3>🔥 Most Popular Dishes</h3>
+                            <div class="bar-chart" id="popularityChart"></div>
+                        </div>
+
+                        <!-- Revenue Chart -->
+                        <div class="chart-container">
+                            <h3>💰 Revenue by Dish</h3>
+                            <div class="bar-chart" id="revenueChart"></div>
+                        </div>
+                    </div>
+
+                    <!-- Click Timeline -->
+                    <div class="timeline-container">
+                        <h3>⏱️ Click Timeline</h3>
+                        <p>Every time you click the * button, it's recorded here with timestamp</p>
+                        <div id="clickTimeline"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ========== PASSWORD PROTECTION ==========
+        // Set your secret password here - CHANGE THIS TO YOUR PREFERRED PASSWORD
+        const SECRET_PASSWORD = "admin123"; // ← CHANGE THIS TO YOUR PASSWORD
+        
+        // Check login on page load
+        function checkLogin() {
+            const isLoggedIn = sessionStorage.getItem('restaurantLoggedIn');
+            if (isLoggedIn === 'true') {
+                document.getElementById('loginPage').style.display = 'none';
+                document.getElementById('appPage').style.display = 'block';
+                init();
+            } else {
+                document.getElementById('loginPage').style.display = 'block';
+                document.getElementById('appPage').style.display = 'none';
+            }
+        }
+
+        // Check password
+        function checkPassword() {
+            const password = document.getElementById('passwordInput').value;
+            const errorDiv = document.getElementById('loginError');
+            
+            if (password === SECRET_PASSWORD) {
+                sessionStorage.setItem('restaurantLoggedIn', 'true');
+                document.getElementById('loginPage').style.display = 'none';
+                document.getElementById('appPage').style.display = 'block';
+                init();
+            } else {
+                errorDiv.textContent = '❌ Incorrect password. Access denied!';
+                document.getElementById('passwordInput').value = '';
+            }
+        }
+
+        // Handle Enter key
+        function handleKeyPress(event) {
+            if (event.key === 'Enter') {
+                checkPassword();
+            }
+        }
+
+        // Logout function
+        function logout() {
+            sessionStorage.removeItem('restaurantLoggedIn');
+            document.getElementById('loginPage').style.display = 'block';
+            document.getElementById('appPage').style.display = 'none';
+            document.getElementById('passwordInput').value = '';
+        }
+
+        // ========== RESTAURANT MANAGEMENT SYSTEM ==========
+        
+        // Initialize data structure with Pakistani dishes and Rs. prices
+        let restaurantData = {
+            dishes: [
+                // Main Course - Pakistani Cuisine
+                { id: 1, name: 'Chicken Karahi', price: 850, category: 'main', sales: 0, clicks: [] },
+                { id: 2, name: 'Mutton Biryani', price: 650, category: 'main', sales: 0, clicks: [] },
+                { id: 3, name: 'Chicken Qorma', price: 550, category: 'main', sales: 0, clicks: [] },
+                { id: 4, name: 'Daal Chawal', price: 350, category: 'main', sales: 0, clicks: [] },
+                { id: 5, name: 'Chicken Handi', price: 750, category: 'main', sales: 0, clicks: [] },
+                { id: 6, name: 'Beef Nihari', price: 650, category: 'main', sales: 0, clicks: [] },
+                { id: 7, name: 'Chicken Pulao', price: 450, category: 'main', sales: 0, clicks: [] },
+                { id: 8, name: 'Seekh Kabab', price: 400, category: 'main', sales: 0, clicks: [] },
+                
+                // Starters
+                { id: 9, name: 'Chicken Pakora', price: 250, category: 'starter', sales: 0, clicks: [] },
+                { id: 10, name: 'Samosa (2 pcs)', price: 120, category: 'starter', sales: 0, clicks: [] },
+                { id: 11, name: 'Spring Rolls', price: 280, category: 'starter', sales: 0, clicks: [] },
+                { id: 12, name: 'French Fries', price: 220, category: 'starter', sales: 0, clicks: [] },
+                { id: 13, name: 'Chicken Wings', price: 350, category: 'starter', sales: 0, clicks: [] },
+                { id: 14, name: 'Fish Pakora', price: 320, category: 'starter', sales: 0, clicks: [] },
+                
+                // Desserts
+                { id: 15, name: 'Gulab Jamun', price: 150, category: 'dessert', sales: 0, clicks: [] },
+                { id: 16, name: 'Kheer', price: 180, category: 'dessert', sales: 0, clicks: [] },
+                { id: 17, name: 'Gajar ka Halwa', price: 200, category: 'dessert', sales: 0, clicks: [] },
+                { id: 18, name: 'Ice Cream', price: 150, category: 'dessert', sales: 0, clicks: [] },
+                { id: 19, name: 'Zarda', price: 160, category: 'dessert', sales: 0, clicks: [] },
+                
+                // Beverages
+                { id: 20, name: 'Doodh Patti Chai', price: 80, category: 'beverage', sales: 0, clicks: [] },
+                { id: 21, name: 'Lassi', price: 120, category: 'beverage', sales: 0, clicks: [] },
+                { id: 22, name: 'Cold Coffee', price: 220, category: 'beverage', sales: 0, clicks: [] },
+                { id: 23, name: 'Fresh Lime Soda', price: 150, category: 'beverage', sales: 0, clicks: [] },
+                { id: 24, name: 'Mango Shake', price: 250, category: 'beverage', sales: 0, clicks: [] },
+                { id: 25, name: 'Mineral Water', price: 60, category: 'beverage', sales: 0, clicks: [] },
+                { id: 26, name: 'Soft Drink', price: 100, category: 'beverage', sales: 0, clicks: [] }
+            ],
+            nextId: 27
+        };
+
+        // Load data from localStorage if available
+        if (localStorage.getItem('restaurantData')) {
+            restaurantData = JSON.parse(localStorage.getItem('restaurantData'));
+        }
+
+        // Save data to localStorage
+        function saveData() {
+            localStorage.setItem('restaurantData', JSON.stringify(restaurantData));
+            updateStats();
+            renderCurrentPage();
+        }
+
+        // Render current page based on active tab
+        function renderCurrentPage() {
+            const activeTab = document.querySelector('.tab-btn.active').textContent;
+            if (activeTab.includes('Menu')) {
+                renderMenu();
+            } else if (activeTab.includes('Manage')) {
+                renderManagePage();
+            } else {
+                renderAnalytics();
+            }
+        }
+
+        // Switch between tabs
+        function switchTab(tab) {
+            const menuPage = document.getElementById('menuPage');
+            const managePage = document.getElementById('managePage');
+            const analyticsPage = document.getElementById('analyticsPage');
+            const tabs = document.querySelectorAll('.tab-btn');
+            
+            // Update tab buttons
+            tabs.forEach(t => t.classList.remove('active'));
+            
+            if (tab === 'menu') {
+                menuPage.style.display = 'block';
+                managePage.style.display = 'none';
+                analyticsPage.style.display = 'none';
+                tabs[0].classList.add('active');
+                renderMenu();
+            } else if (tab === 'manage') {
+                menuPage.style.display = 'none';
+                managePage.style.display = 'block';
+                analyticsPage.style.display = 'none';
+                tabs[1].classList.add('active');
+                renderManagePage();
+            } else {
+                menuPage.style.display = 'none';
+                managePage.style.display = 'none';
+                analyticsPage.style.display = 'block';
+                tabs[2].classList.add('active');
+                renderAnalytics();
+            }
+        }
+
+        // Add new dish
+        function addNewDish() {
+            const name = document.getElementById('dishName').value.trim();
+            const price = parseInt(document.getElementById('dishPrice').value);
+            const category = document.getElementById('dishCategory').value;
+
+            if (!name || !price || price <= 0) {
+                alert('Please fill all fields correctly!');
+                return;
+            }
+
+            const newDish = {
+                id: restaurantData.nextId++,
+                name: name,
+                price: price,
+                category: category,
+                sales: 0,
+                clicks: []
+            };
+
+            restaurantData.dishes.push(newDish);
+            saveData();
+            
+            // Clear form
+            document.getElementById('dishName').value = '';
+            document.getElementById('dishPrice').value = '';
+            
+            // Show success message
+            alert(`✅ "${name}" added successfully!`);
+            
+            // Refresh manage page
+            renderManagePage();
+        }
+
+        // Delete dish
+        function deleteDish(dishId) {
+            const dish = restaurantData.dishes.find(d => d.id === dishId);
+            if (confirm(`Are you sure you want to delete "${dish.name}"? This action cannot be undone.`)) {
+                restaurantData.dishes = restaurantData.dishes.filter(d => d.id !== dishId);
+                saveData();
+                renderManagePage();
+                renderMenu(); // Update menu if visible
+            }
+        }
+
+        // Edit dish
+        function editDish(dishId) {
+            const dish = restaurantData.dishes.find(d => d.id === dishId);
+            const newName = prompt('Enter new dish name:', dish.name);
+            if (newName && newName.trim()) {
+                const newPrice = prompt('Enter new price (Rs.):', dish.price);
+                if (newPrice && !isNaN(newPrice) && parseInt(newPrice) > 0) {
+                    dish.name = newName.trim();
+                    dish.price = parseInt(newPrice);
+                    saveData();
+                    renderManagePage();
+                    renderMenu();
+                }
+            }
+        }
+
+        // Record a sale (click on dish card)
+        function recordSale(dishId) {
+            const dish = restaurantData.dishes.find(d => d.id === dishId);
+            if (dish) {
+                dish.sales++;
+                saveData();
+                renderMenu();
+            }
+        }
+
+        // Record a click (* button)
+        function recordClick(dishId) {
+            const dish = restaurantData.dishes.find(d => d.id === dishId);
+            if (dish) {
+                const clickRecord = {
+                    timestamp: new Date().toISOString(),
+                    formattedTime: new Date().toLocaleString()
+                };
+                dish.clicks.push(clickRecord);
+                saveData();
+                renderMenu();
+            }
+        }
+
+        // Update statistics
+        function updateStats() {
+            const totalSales = restaurantData.dishes.reduce((sum, d) => sum + d.sales, 0);
+            const totalRevenue = restaurantData.dishes.reduce((sum, d) => sum + (d.sales * d.price), 0);
+            const totalClicks = restaurantData.dishes.reduce((sum, d) => sum + d.clicks.length, 0);
+            
+            let bestSeller = { name: '-', sales: 0 };
+            restaurantData.dishes.forEach(dish => {
+                if (dish.sales > bestSeller.sales) {
+                    bestSeller = { name: dish.name, sales: dish.sales };
+                }
+            });
+
+            document.getElementById('totalSales').textContent = totalSales;
+            document.getElementById('totalRevenue').textContent = `Rs. ${totalRevenue}`;
+            document.getElementById('totalClicks').textContent = totalClicks;
+            document.getElementById('bestSeller').textContent = bestSeller.sales > 0 ? bestSeller.name : '-';
+        }
+
+        // Render menu items
+        function renderMenu() {
+            const categories = {
+                main: 'mainCourseMenu',
+                starter: 'startersMenu',
+                dessert: 'dessertsMenu',
+                beverage: 'beveragesMenu'
+            };
+
+            for (let [category, elementId] of Object.entries(categories)) {
+                const container = document.getElementById(elementId);
+                const categoryDishes = restaurantData.dishes.filter(d => d.category === category);
+                
+                container.innerHTML = categoryDishes.map(dish => `
+                    <div class="menu-item ${dish.sales > 0 ? 'sold' : ''}">
+                        <div class="click-count" title="Total Clicks: ${dish.clicks.length}">${dish.clicks.length}</div>
+                        <div class="item-name">${dish.name}</div>
+                        <div class="item-price">Rs. ${dish.price}</div>
+                        <div class="item-sales">Sold: ${dish.sales} times</div>
+                        <button class="click-btn" onclick="recordSale(${dish.id})">➕ Sell Dish</button>
+                        <button class="click-btn" onclick="recordClick(${dish.id})" style="background: linear-gradient(135deg, #ff6b6b 0%, #ee5a24 100%);">* Track Click (${dish.clicks.length})</button>
+                    </div>
+                `).join('');
+            }
+
+            updateStats();
+        }
+
+        // Render management page
+        function renderManagePage() {
+            const container = document.getElementById('manageDishList');
+            
+            // Group dishes by category
+            const categories = {
+                main: 'Main Course',
+                starter: 'Starters & Appetizers',
+                dessert: 'Desserts',
+                beverage: 'Beverages'
+            };
+
+            let html = '';
+            
+            for (let [catKey, catName] of Object.entries(categories)) {
+                const categoryDishes = restaurantData.dishes.filter(d => d.category === catKey);
+                
+                if (categoryDishes.length > 0) {
+                    html += `<h4 style="margin: 20px 0 10px; color: #667eea;">${catName}</h4>`;
+                    
+                    categoryDishes.forEach(dish => {
+                        html += `
+                            <div class="manage-item">
+                                <div class="manage-item-info">
+                                    <h4>${dish.name}</h4>
+                                    <p>Rs. ${dish.price}</p>
+                                    <small>Sales: ${dish.sales} | Clicks: ${dish.clicks.length}</small>
+                                </div>
+                                <div class="manage-item-actions">
+                                    <button class="edit-btn" onclick="editDish(${dish.id})">✏️ Edit</button>
+                                    <button class="remove-btn" onclick="deleteDish(${dish.id})">🗑️ Delete</button>
+                                </div>
+                            </div>
+                        `;
+                    });
+                }
+            }
+
+            if (restaurantData.dishes.length === 0) {
+                html = '<p style="text-align: center; color: #666; padding: 40px;">No dishes in menu. Add some using the form!</p>';
+            }
+
+            container.innerHTML = html;
+        }
+
+        // Render analytics
+        function renderAnalytics() {
+            // Sort dishes by sales for popularity chart
+            const sortedBySales = [...restaurantData.dishes].sort((a, b) => b.sales - a.sales);
+            const maxSales = Math.max(...sortedBySales.map(d => d.sales), 1);
+            
+            // Popularity Chart
+            const popularityChart = document.getElementById('popularityChart');
+            popularityChart.innerHTML = sortedBySales.slice(0, 10).map(dish => {
+                const percentage = maxSales > 0 ? (dish.sales / maxSales) * 100 : 0;
+                return `
+                    <div class="bar-item">
+                        <span class="bar-label" title="${dish.name}">${dish.name}</span>
+                        <div class="bar-wrapper">
+                            <div class="bar-fill" style="width: ${percentage}%">${dish.sales}</div>
+                        </div>
+                        <span class="bar-value">${dish.sales} sold</span>
+                    </div>
+                `;
+            }).join('');
+
+            // Revenue Chart
+            const sortedByRevenue = [...restaurantData.dishes].sort((a, b) => (b.sales * b.price) - (a.sales * a.price));
+            const maxRevenue = Math.max(...sortedByRevenue.map(d => d.sales * d.price), 1);
+            
+            const revenueChart = document.getElementById('revenueChart');
+            revenueChart.innerHTML = sortedByRevenue.slice(0, 10).map(dish => {
+                const revenue = dish.sales * dish.price;
+                const percentage = maxRevenue > 0 ? (revenue / maxRevenue) * 100 : 0;
+                return `
+                    <div class="bar-item">
+                        <span class="bar-label" title="${dish.name}">${dish.name}</span>
+                        <div class="bar-wrapper">
+                            <div class="bar-fill" style="width: ${percentage}%">Rs. ${revenue}</div>
+                        </div>
+                        <span class="bar-value">Rs. ${revenue}</span>
+                    </div>
+                `;
+            }).join('');
+
+            // Click Timeline
+            const timeline = document.getElementById('clickTimeline');
+            
+            // Collect all clicks with dish info
+            let allClicks = [];
+            restaurantData.dishes.forEach(dish => {
+                dish.clicks.forEach(click => {
+                    allClicks.push({
+                        dishName: dish.name,
+                        ...click
+                    });
+                });
+            });
+
+            // Sort by timestamp (most recent first)
+            allClicks.sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp));
+
+            // Group by date
+            const groupedByDate = {};
+            allClicks.forEach(click => {
+                const date = new Date(click.timestamp).toLocaleDateString();
+                if (!groupedByDate[date]) {
+                    groupedByDate[date] = [];
+                }
+                groupedByDate[date].push(click);
+            });
+
+            // Render timeline
+            if (allClicks.length === 0) {
+                timeline.innerHTML = '<p style="text-align: center; color: #666; padding: 40px;">No clicks recorded yet. Click the * button on any dish to track!</p>';
+            } else {
+                timeline.innerHTML = Object.entries(groupedByDate).map(([date, clicks]) => `
+                    <div class="date-group">
+                        <div class="date-header">📅 ${date}</div>
+                        <div class="timeline-grid">
+                            ${clicks.map(click => `
+                                <div class="click-entry">
+                                    <div class="dish-name">🍽️ ${click.dishName}</div>
+                                    <div class="click-time">
+                                        <span>⏰ ${new Date(click.timestamp).toLocaleTimeString()}</span>
+                                        <span class="time-badge">Click</span>
+                                    </div>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                `).join('');
+            }
+        }
+
+        // Initialize the application
+        function init() {
+            renderMenu();
+            updateStats();
+        }
+
+        // Check login on page load
+        checkLogin();
+    </script>
+</body>
+</html>
